@@ -17,3 +17,8 @@
   - date is YYYY-MM-DD.
   - tags line is optional; separate tags with commas.
 -->
+
+## 1
+date: 2026-12-01
+
+You can always be fooled by a competent persuader who knows your priors. So one benefit of being a heterodox thinker is that fewer messages are crafted to fool you in particular
