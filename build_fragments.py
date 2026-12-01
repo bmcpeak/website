@@ -137,7 +137,7 @@ PAGE_TEMPLATE = """<!DOCTYPE html>
   <link rel="icon" href="favicon2.png" type="image/png">
   <style>
     body {{
-      background-color: #e8f5e9;
+      background-color: #eef7ef;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
       font-size: 18px;
       line-height: 1.6;

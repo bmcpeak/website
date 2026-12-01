@@ -6,7 +6,7 @@
   <title>McPeak.ai</title>
   <style>
     body {
-      background-color: #e8f5e9;
+      background-color: #eef7ef;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
       font-size: 18px;
       line-height: 1.6;
@@ -41,6 +41,23 @@
       line-height: 1.4;
       color: #5b6e5c;
       margin: 2px 0 22px;
+    }
+    .hero {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      margin-bottom: 22px;
+    }
+    .hero canvas { flex: none; display: block; }
+    .hero .tagline { margin-bottom: 0; }
+    @media (max-width: 560px) {
+      .hero { flex-direction: column; align-items: flex-start; gap: 14px; }
+    }
+    .photo {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 8px;
     }
     .name {
       font-size: 1.8em;
@@ -128,10 +145,107 @@
   <a href="fragments.html">Fragments</a>
 </nav>
 
-<h1 class="name">Brian McPeak</h1>
-<p class="tagline">Theoretical physicist working on technical alignment</p>
+<header class="hero">
 
-<img src="image.jpg" alt="image of Brian McPeak" width="400">
+  <div>
+    <h1 class="name">Brian McPeak</h1>
+    <p class="tagline">Theoretical physicist working on technical alignment</p>
+  </div>
+<!-- Hopfield "BM" graphic (from hopfield-bm.html): spins relax from noise into "BM". Click to replay. -->
+<!-- COMPONENT START -->
+<canvas id="hopfield-bm" style="width:160px;height:110px;cursor:pointer;color:#333;--hbm-accent:#2e5c31"
+  role="img" aria-label="A grid of spins relaxing from noise into the letters BM: an associative memory retrieving a stored pattern. Click to replay."></canvas>
+<script>
+(function () {
+  var cv = document.getElementById("hopfield-bm");
+  if (!cv) return;
+  var ctx = cv.getContext("2d");
+  var B = ["11110","10001","10001","11110","10001","10001","11110"];
+  var M = ["10001","11011","10101","10101","10001","10001","10001"];
+  var S = 2, W = 32, H = 22, N = W * H, CELL = 5, GAP = 1, DECOYS = 3, NOISE = 0.42;
+  var PER_FRAME = 50, ANNEAL_FRAMES = 105, BETA0 = 8, BETA1 = 4000, FLASH_MS = 260;
+
+  var target = new Int8Array(N).fill(-1);
+  function stamp(rows, x0, y0) {
+    rows.forEach(function (r, y) {
+      for (var x = 0; x < r.length; x++) if (r[x] === "1")
+        for (var dy = 0; dy < S; dy++) for (var dx = 0; dx < S; dx++)
+          target[(y0 + y * S + dy) * W + x0 + x * S + dx] = 1;
+    });
+  }
+  stamp(B, 4, 4); stamp(M, 18, 4);
+
+  var dpr = window.devicePixelRatio || 1;
+  cv.width = W * CELL * dpr; cv.height = H * CELL * dpr;
+  ctx.scale(dpr, dpr);
+
+  var pats, s, m, flipped, frame, raf = null;
+
+  function reset() {
+    pats = [target];
+    for (var k = 0; k < DECOYS; k++) {
+      var p = new Int8Array(N);
+      for (var i = 0; i < N; i++) p[i] = Math.random() < 0.5 ? 1 : -1;
+      pats.push(p);
+    }
+    s = new Int8Array(N); flipped = new Float64Array(N);
+    for (var i = 0; i < N; i++) s[i] = Math.random() < NOISE ? -target[i] : target[i];
+    m = pats.map(function (p) { var a = 0; for (var i = 0; i < N; i++) a += p[i] * s[i]; return a / N; });
+    frame = 0;
+  }
+
+  function step(beta, now) {
+    for (var k = 0; k < PER_FRAME; k++) {
+      var i = (Math.random() * N) | 0, h = 0;
+      for (var u = 0; u < pats.length; u++) h += pats[u][i] * 3 * m[u] * m[u];
+      var nv = Math.random() < 1 / (1 + Math.exp(-2 * beta * h)) ? 1 : -1;
+      if (nv !== s[i]) {
+        for (var u2 = 0; u2 < pats.length; u2++) m[u2] += 2 * nv * pats[u2][i] / N;
+        s[i] = nv; flipped[i] = now;
+      }
+    }
+  }
+
+  function draw(now) {
+    var ink = getComputedStyle(cv).color || "#1f1f1f";
+    var accent = getComputedStyle(cv).getPropertyValue("--hbm-accent").trim() || "#257de0";
+    ctx.clearRect(0, 0, W * CELL, H * CELL);
+    for (var i = 0; i < N; i++) {
+      var x = (i % W) * CELL, y = ((i / W) | 0) * CELL;
+      var fresh = now - flipped[i] < FLASH_MS;
+      ctx.fillStyle = fresh ? accent : ink;
+      ctx.globalAlpha = s[i] === 1 ? (fresh ? 0.9 : 0.92) : (fresh ? 0.35 : 0.07);
+      ctx.fillRect(x, y, CELL - GAP, CELL - GAP);
+    }
+    ctx.globalAlpha = 1;
+  }
+
+  function tick(now) {
+    var beta = BETA0 + (BETA1 - BETA0) * Math.min(1, frame / ANNEAL_FRAMES);
+    step(beta, now); frame++;
+    draw(now);
+    if (m[0] > 0.999) { raf = null; setTimeout(function () { draw(performance.now()); }, FLASH_MS); return; }
+    if (frame > 400 && m[0] < 0.5) reset();
+    raf = requestAnimationFrame(tick);
+  }
+
+  function play() {
+    if (raf) cancelAnimationFrame(raf);
+    reset();
+    if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      s = Int8Array.from(target); draw(-1e9); return;
+    }
+    raf = requestAnimationFrame(tick);
+  }
+
+  cv.addEventListener("click", play);
+  play();
+})();
+</script>
+<!-- COMPONENT END -->
+</header>
+
+<img class="photo" src="image.jpg" alt="Brian McPeak on a balcony overlooking palm trees and a river" width="2048" height="1536">
 <p>Hi! I'm a postdoc at Syracuse University working on AI and theoretical physics. My physics research is in quantum gravity and bootstrap methods; my AI interests are on memory, interpretability, scaling laws, and alignment.</p>
 <p class="links">
   <a href="cv.pdf">CV</a> ·
