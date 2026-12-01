@@ -40,7 +40,14 @@
       font-style: italic;
       line-height: 1.4;
       color: #5b6e5c;
-      margin: -12px 0 22px;
+      margin: 2px 0 22px;
+    }
+    .name {
+      font-size: 1.8em;
+      font-weight: 700;
+      line-height: 1.2;
+      color: #333;
+      margin: 0;
     }
     .links { font-size: 0.95em; }
     .links a { color: #2e5c31; }
@@ -117,14 +124,15 @@
 
 <nav>
   <a href="index.html" class="current">Home</a>
-  <a href="documents.html">Documents</a>
+  <a href="documents.html">Notes</a>
   <a href="fragments.html">Fragments</a>
 </nav>
 
+<h1 class="name">Brian McPeak</h1>
 <p class="tagline">Theoretical physicist working on technical alignment</p>
 
 <img src="image.jpg" alt="image of Brian McPeak" width="400">
-<p>Hi! This is the personal page of Brian McPeak! I'm a postdoc at Syracuse University working on AI and theoretical physics. My physics research is in quantum gravity and bootstrap methods; my AI interests are on memory, interpretability, scaling laws, and alignment.</p>
+<p>Hi! I'm a postdoc at Syracuse University working on AI and theoretical physics. My physics research is in quantum gravity and bootstrap methods; my AI interests are on memory, interpretability, scaling laws, and alignment.</p>
 <p class="links">
   <a href="cv.pdf">CV</a> ·
   <a href="https://arxiv.org/search/hep-th?searchtype=author&query=McPeak,+B">arXiv</a> ·
@@ -138,7 +146,7 @@
 <!-- Cards are filled in from projects.js — edit that file, not this layout. -->
 <div class="cards" id="cards"></div>
 
-<p>Anyone who wants to get in touch regarding physics, AI, or anything else should feel free to email me at <strong>brian@mcpeak.ai</strong>. I just moved to SF and would be happy to have some people to talk science with!</p>
+<p>Anyone who wants to get in touch regarding physics, AI, or anything else should feel free to email me at <strong>brian@mcpeak.ai</strong>. I'm based in SF and would be happy to have some people to talk science with!</p>
 
 <script src="projects.js?v=2"></script>
 <script>

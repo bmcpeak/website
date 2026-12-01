@@ -6,11 +6,11 @@ without Brian's explicit OK. Brian is a web beginner: explain web choices in pla
 
 ## Layout
 - `index.html` — homepage. Project cards come from `projects.js` (edit that, not the layout).
-- `documents.html` — writing + recommended reading (PDFs live in `docs/`).
+- `documents.html` — the "Notes" tab (file name kept for old links): writing + recommended reading (PDFs live in `docs/`).
 - `fragments.html`, `fragments.xml` — **generated** from `fragments.md` by `build_fragments.py`.
   Never edit the generated files by hand.
 - `images/` — card images (16:9, ~1200×675).
-- Every page has the same nav (`Home`, `Documents`, `Fragments`); a new page must add itself to
+- Every page has the same nav (`Home`, `Notes`, `Fragments`); a new page must add itself to
   the nav on all pages.
 
 ## Local preview

@@ -178,7 +178,7 @@ PAGE_TEMPLATE = """<!DOCTYPE html>
 
 <nav>
   <a href="index.html">Home</a>
-  <a href="documents.html">Documents</a>
+  <a href="documents.html">Notes</a>
   <a href="fragments.html" class="current">Fragments</a>
 </nav>
 
