@@ -7,24 +7,7 @@
   <atom:link href="https://mcpeak.ai/fragments.xml" rel="self" type="application/rss+xml"/>
   <description>Short ideas on physics, ML, and alignment.</description>
   <language>en</language>
-  <lastBuildDate>Mon, 30 Nov 2026 12:00:00 +0000</lastBuildDate>
-  <item>
-    <title>#2: PLACEHOLDER — replace me. A second example fragment, deliberately long…</title>
-    <link>https://mcpeak.ai/fragments.html#f2</link>
-    <guid isPermaLink="true">https://mcpeak.ai/fragments.html#f2</guid>
-    <pubDate>Mon, 30 Nov 2026 12:00:00 +0000</pubDate>
-    <category>placeholder</category>
-    <category>physics</category>
-    <description>&lt;p&gt;PLACEHOLDER — replace me. A second example fragment, deliberately long to show the length warning. It has a &lt;a href=&quot;https://arxiv.org&quot;&gt;link to arXiv&lt;/a&gt; and some &lt;em&gt;italic&lt;/em&gt; text. Fragments can run to a few sentences; once the text plus the link back to the fragment passes 280 characters, the build script warns that it won&amp;#x27;t fit in a single post on X. The page itself is unaffected, so long fragments are fine here.&lt;/p&gt;</description>
-  </item>
-  <item>
-    <title>#1: PLACEHOLDER — replace me. A short example fragment with bold text, to…</title>
-    <link>https://mcpeak.ai/fragments.html#f1</link>
-    <guid isPermaLink="true">https://mcpeak.ai/fragments.html#f1</guid>
-    <pubDate>Sun, 29 Nov 2026 12:00:00 +0000</pubDate>
-    <category>placeholder</category>
-    <category>ML</category>
-    <description>&lt;p&gt;PLACEHOLDER — replace me. A short example fragment with &lt;strong&gt;bold&lt;/strong&gt; text, to show the format.&lt;/p&gt;</description>
-  </item>
+  <lastBuildDate>Thu, 01 Jan 2026 12:00:00 +0000</lastBuildDate>
+
 </channel>
 </rss>
