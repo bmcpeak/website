@@ -37,17 +37,41 @@
     h2 {
       font-size: 22px;
       margin-top: 36px;
-      margin-bottom: 8px;
+      margin-bottom: 4px;
     }
-    ul {
-      padding-left: 22px;
+    /* ---- Document entries ---- */
+    .entry {
+      padding: 14px 0;
+      border-bottom: 1px solid #c8ddc9;
     }
-    li {
-      margin-bottom: 10px;
+    .entry:last-child, .entry:has(+ h2) { border-bottom: none; }
+    .entry-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 4px 10px;
     }
-    .note {
-      color: #666;
+    .entry-head a {
+      color: #2e5c31;
+      font-weight: 600;
+      text-decoration: none;
+    }
+    .entry-head a:hover { text-decoration: underline; }
+    .tag {
+      font-size: 12px;
+      line-height: 1.4;
+      padding: 1px 8px;
+      border-radius: 999px;
+      background: #fff;
+      border: 1px solid #c8ddc9;
+      color: #2e5c31;
+      white-space: nowrap;
+    }
+    .entry p {
+      margin: 4px 0 0;
       font-size: 16px;
+      line-height: 1.5;
+      color: #555;
     }
   </style>
   <link rel="icon" href="favicon2.png" type="image/png">
@@ -57,19 +81,44 @@
 <nav>
   <a href="index.html">Home</a>
   <a href="documents.html" class="current">Documents</a>
+  <a href="fragments.html">Fragments</a>
 </nav>
 
-<h2>My Writing</h2>
-<ul>
-  <li><a href="docs/Carlsmith_notes.pdf">Notes on Joe Carlsmith's AI alignment series</a> — summaries of and responses to each essay in the series.</li>
-<li><a href="docs/logicausality.pdf">Notes on logical causality</a>, covering causal graphs, logical induction, multicalibration, and a number of examples. Prepared during a two-week visit to ARC in September 2026.</li>
-</ul>
+<h2>Writing</h2>
 
-<h2>Interesting Stuff</h2>
-<ul>
-  <li><a href="docs/YouAndYourResearch.pdf">You and Your Research</a> - talk by Richard Hamming about how to do good scientific research. Essential reading.</li>
-    <li><a href="docs/Howtoskatea10k.pdf">How to skate a 10k </a> - overview by Olympic Gold Medalist Nils van der Poel on his training regimen for the 10,000 meter speed skate. Fascinating look into what it takes to win a gold medal.</li>
-</ul>
+<div class="entry">
+  <div class="entry-head">
+    <a href="docs/Carlsmith_notes.pdf">Notes on Joe Carlsmith's AI alignment series</a>
+    <span class="tag">PDF · Summer 2026</span>
+  </div>
+  <p>Summary and commentary on each essay in Carlsmith's alignment series. Much more extensive than the blog post.</p>
+</div>
+
+<div class="entry">
+  <div class="entry-head">
+    <a href="docs/logicausality.pdf">Notes on logical causality</a>
+    <span class="tag">PDF · Sept 2026</span>
+  </div>
+  <p>Covers causal graphs, logical induction, multicalibration, and a number of examples. Prepared during a two-week visit to ARC.</p>
+</div>
+
+<h2>Recommended reading</h2>
+
+<div class="entry">
+  <div class="entry-head">
+    <a href="docs/YouAndYourResearch.pdf">You and Your Research</a>
+    <span class="tag">Richard Hamming · 1986</span>
+  </div>
+  <p>Hamming's talk on how to do good scientific research. Essential reading.</p>
+</div>
+
+<div class="entry">
+  <div class="entry-head">
+    <a href="docs/Howtoskatea10k.pdf">How to skate a 10k</a>
+    <span class="tag">Nils van der Poel · 2022</span>
+  </div>
+  <p>Olympic gold medallist Nils van der Poel on his training regimen for the 10,000 m speed skate. A fascinating look at what it takes to win a gold medal.</p>
+</div>
 
 </body>
 </html>

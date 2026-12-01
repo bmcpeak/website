@@ -34,6 +34,82 @@
       border-bottom: 2px solid #2e5c31;
       padding-bottom: 2px;
     }
+    .tagline {
+      font-size: 1.1em;
+      font-weight: 400;
+      font-style: italic;
+      line-height: 1.4;
+      color: #5b6e5c;
+      margin: -12px 0 22px;
+    }
+    .links { font-size: 0.95em; }
+    .links a { color: #2e5c31; }
+
+    /* ---- Project cards ---- */
+    h2.section {
+      font-size: 1.15em;
+      margin: 36px 0 14px;
+      color: #333;
+    }
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+      margin-bottom: 32px;
+    }
+    .card {
+      display: flex;
+      flex-direction: column;
+      background: #fff;
+      border: 1px solid #c8ddc9;
+      border-radius: 8px;
+      overflow: hidden;
+      color: inherit;
+      text-decoration: none;
+      transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+    }
+    .card:hover, .card:focus-visible {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 14px rgba(46, 92, 49, 0.15);
+      border-color: #9fc4a2;
+    }
+    .card-img {
+      aspect-ratio: 16 / 9;
+      /* neutral placeholder shown when a card has no image */
+      background: repeating-linear-gradient(135deg, #dfeee0 0 10px, #e9f3ea 10px 20px);
+    }
+    .card-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .card-body { padding: 12px 14px 14px; }
+    .card-status {
+      display: inline-block;
+      font-size: 12px;
+      line-height: 1.4;
+      padding: 1px 8px;
+      border-radius: 999px;
+      background: #e8f5e9;
+      color: #2e5c31;
+      margin-bottom: 6px;
+    }
+    .card h3 {
+      font-size: 1em;
+      line-height: 1.3;
+      margin: 0 0 4px;
+      color: #2e5c31;
+    }
+    .card p {
+      font-size: 0.85em;
+      line-height: 1.5;
+      margin: 0;
+      color: #555;
+    }
+    @media (max-width: 560px) {
+      .cards { grid-template-columns: 1fr; }
+    }
   </style>
   <link rel="icon" href="favicon2.png" type="image/png">
 </head>
@@ -42,13 +118,62 @@
 <nav>
   <a href="index.html" class="current">Home</a>
   <a href="documents.html">Documents</a>
+  <a href="fragments.html">Fragments</a>
 </nav>
 
+<p class="tagline">Theoretical physicist working on technical alignment</p>
+
 <img src="image.jpg" alt="image of Brian McPeak" width="400">
-<p>Hi! This is the personal page of Brian McPeak! I'm a postdoc at Syracuse University working on AI and theoretical physics. My physics research is in quantum gravity and bootstrap methods; my AI interests are on memory, interpretability, scaling laws, and alignment. You can download my CV <a href="cv.pdf">here</a>.</p>
-<p>For my works in physics, see my <a href="https://arxiv.org/search/hep-th?searchtype=author&query=McPeak,+B">arXiv</a> or my <a href="https://inspirehep.net/authors/1777871">INSPIRE</a>.</p>
-<p>For my writings, about AI and other things, see my <a href="https://substack.com/@brianmcpeak252015">Substack</a>. See also my <a href="https://github.com/bmcpeak">GitHub</a> page.</p>
-<p>Anyone who wants to get in touch regarding physics, AI, or anything else should feel free to email me at <strong>brian@mcpeak.ai</strong>. I just moved to SF and would be happy to have some people to take walks and talk science with!</p>
+<p>Hi! This is the personal page of Brian McPeak! I'm a postdoc at Syracuse University working on AI and theoretical physics. My physics research is in quantum gravity and bootstrap methods; my AI interests are on memory, interpretability, scaling laws, and alignment.</p>
+<p class="links">
+  <a href="cv.pdf">CV</a> ·
+  <a href="https://arxiv.org/search/hep-th?searchtype=author&query=McPeak,+B">arXiv</a> ·
+  <a href="https://inspirehep.net/authors/1777871">INSPIRE</a> ·
+  <a href="https://substack.com/@brianmcpeak252015">Substack</a> ·
+  <a href="https://github.com/bmcpeak">GitHub</a> ·
+  <a href="mailto:brian@mcpeak.ai">brian@mcpeak.ai</a>
+</p>
+
+<h2 class="section">Projects</h2>
+<!-- Cards are filled in from projects.js — edit that file, not this layout. -->
+<div class="cards" id="cards"></div>
+
+<p>Anyone who wants to get in touch regarding physics, AI, or anything else should feel free to email me at <strong>brian@mcpeak.ai</strong>. I just moved to SF and would be happy to have some people to talk science with!</p>
+
+<script src="projects.js?v=2"></script>
+<script>
+  // Builds one card per entry in PROJECTS (from projects.js).
+  const container = document.getElementById("cards");
+  PROJECTS.forEach(p => {
+    const card = document.createElement("a");          // the whole card is one link
+    card.className = "card";
+    card.href = p.link || "#";
+
+    const img = document.createElement("div");
+    img.className = "card-img";
+    if (p.image) {
+      const el = document.createElement("img");
+      el.src = p.image;
+      el.alt = "";
+      img.appendChild(el);
+    }
+
+    const body = document.createElement("div");
+    body.className = "card-body";
+    const status = document.createElement("span");
+    status.className = "card-status";
+    status.textContent = p.status || "";
+    const title = document.createElement("h3");
+    title.textContent = p.title || "";
+    const summary = document.createElement("p");
+    summary.textContent = p.summary || "";
+    if (p.status) body.appendChild(status);
+    body.append(title, summary);
+
+    card.append(img, body);
+    container.appendChild(card);
+  });
+</script>
 
 </body>
 </html>
