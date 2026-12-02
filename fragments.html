@@ -23,8 +23,9 @@
     nav a { margin-right: 20px; text-decoration: none; color: #2e5c31; font-weight: 600; }
     nav a:hover { text-decoration: underline; }
     nav a.current { color: #333; border-bottom: 2px solid #2e5c31; padding-bottom: 2px; }
-    .intro { color: #5b6e5c; font-size: 16px; margin: 0 0 8px; }
-    .intro a { color: #2e5c31; }
+    .subscribe { color: #5b6e5c; font-size: 15px; margin: 24px 0 0; padding-top: 16px;
+                  border-top: 1px solid #c8ddc9; }
+    .subscribe a { color: #2e5c31; }
     .fragment {
       padding: 18px 0;
       border-bottom: 1px solid #c8ddc9;
@@ -55,8 +56,6 @@
   <a href="fragments.html" class="current">Fragments</a>
 </nav>
 
-<p class="intro">Short ideas, newest first. Subscribe via <a href="fragments.xml">RSS</a>.</p>
-
 <article class="fragment" id="f2">
   <div class="meta">
     <a class="num" href="#f2" style="text-decoration:none">#2</a>
@@ -86,6 +85,8 @@
     <span class="copied" aria-live="polite"></span>
   </div>
 </article>
+
+<p class="subscribe">Subscribe via <a href="fragments.xml">RSS</a>.</p>
 
 <script>
   // "Copy link" icons: copy the fragment's permanent link. Without JavaScript they still work

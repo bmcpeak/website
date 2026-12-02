@@ -150,8 +150,9 @@ PAGE_TEMPLATE = """<!DOCTYPE html>
     nav a {{ margin-right: 20px; text-decoration: none; color: #2e5c31; font-weight: 600; }}
     nav a:hover {{ text-decoration: underline; }}
     nav a.current {{ color: #333; border-bottom: 2px solid #2e5c31; padding-bottom: 2px; }}
-    .intro {{ color: #5b6e5c; font-size: 16px; margin: 0 0 8px; }}
-    .intro a {{ color: #2e5c31; }}
+    .subscribe {{ color: #5b6e5c; font-size: 15px; margin: 24px 0 0; padding-top: 16px;
+                  border-top: 1px solid #c8ddc9; }}
+    .subscribe a {{ color: #2e5c31; }}
     .fragment {{
       padding: 18px 0;
       border-bottom: 1px solid #c8ddc9;
@@ -182,9 +183,9 @@ PAGE_TEMPLATE = """<!DOCTYPE html>
   <a href="fragments.html" class="current">Fragments</a>
 </nav>
 
-<p class="intro">Short ideas, newest first. Subscribe via <a href="{feed}">RSS</a>.</p>
-
 {articles}
+
+<p class="subscribe">Subscribe via <a href="{feed}">RSS</a>.</p>
 
 <script>
   // "Copy link" icons: copy the fragment's permanent link. Without JavaScript they still work
