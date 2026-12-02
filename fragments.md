@@ -18,6 +18,11 @@
   - tags line is optional; separate tags with commas.
 -->
 
+## 2
+date: 2026-12-02
+
+When a project is weighing you down, you need to get rid of it as fast as possible. Projects have extremely asymmetric upside and you already know the upper range of possibilities for the one you’re working on!
+
 ## 1
 date: 2026-12-01
 
