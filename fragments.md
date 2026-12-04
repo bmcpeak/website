@@ -18,6 +18,15 @@
   - tags line is optional; separate tags with commas.
 -->
 
+## 3
+date: 2026-12-04
+
+You want your priorities to be stable but not too stable
+
+Too stable and you waste your life on something pointless
+
+Not stable enough and you vacillate and never accomplish anything
+
 ## 2
 date: 2026-12-02
 
