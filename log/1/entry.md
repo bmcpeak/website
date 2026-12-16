@@ -10,7 +10,7 @@ ai: mostly
 Do ResNets show saddle-to-saddle (one-mode-at-a-time) learning from small init, and how does depth change it? Baseline: a deep linear MLP student–teacher setup.
 
 ## Setup
-A linear student learns a rank-4 linear teacher with singular values $s = (4, 2, 1, 0.5)$, starting from small init scale $\varepsilon$, with full-batch GD on the exact population loss. I compare three students: a deep linear MLP $W_L \cdots W_1$, a linear ResNet $\prod_l (I + U_l V_l)$, and a control $I + \sum_l U_l V_l$ (the ResNet's first-order expansion, with no composition).
+A linear student learns a rank-4 linear teacher with singular values $s = (4, 2, 1, 0.5)$, starting from small init scale $\varepsilon$, with full-batch GD on the exact population loss. I compare three students: a deep linear MLP $W_L \cdots W_1$, a linear ResNet $\prod_l (I + U_l V_l)$, and a control $I + \sum_l U_l V_l$ (the ResNet's first-order expansion, with no composition). Code: [download (zip)](saddle_to_saddle_code.zip).
 
 ## Result
 ![Plateau length vs init scale: power law for deep MLPs, log for ResNets (MLP ε = end-to-end gain, ResNet ε = per-branch gain).](mlp_vs_resnet.png)
@@ -56,7 +56,7 @@ A linear student learns a rank-4 linear teacher with singular values $s = (4, 2,
   - ResNet sweep: ε ∈ {1e-1, …, 1e-6} (6 values, 3 seeds), lr = 0.0125, 4224 steps.
   - Small-ε ResNet sweep: ε ∈ {1e-3, 1e-6, 1e-9, 1e-12, 1e-15}, L ∈ {1, 4, 16}, 2 seeds, lr = 0.0125, 8369 steps, random and symmetric teacher.
   - float64, CPU.
-- Code: `common.py`, `exp1_deep_linear.py`, `exp2_resnet.py`, `fig_losses.py`, `fig_rescaled.py` @ commit TODO: repo path + commit hash (code was not under git)
+- Code: `common.py`, `exp1_deep_linear.py`, `exp2_resnet.py`, `fig_losses.py`, `fig_rescaled.py` ([download all five as a zip](saddle_to_saddle_code.zip))
   - `python exp1_deep_linear.py --out results`
   - `python exp2_resnet.py --out results`
   - `python exp2_resnet.py --out results_tiny --eps 1e-3 1e-6 1e-9 1e-12 1e-15 --depths 1 4 16 --seeds 2 --show-eps 1e-9 --mlp-results none`
@@ -100,7 +100,7 @@ A linear student learns a rank-4 linear teacher with singular values $s = (4, 2,
 - **α is a time rescaling.** At fixed per-branch gain ε, I + αUV = I + U′V′ with U′ = √α U, so only α = 1 was run.
 - **Staircases.** Singular values of P − I rise one mode at a time at all L ≤ 32. They match the control closely.
 
-<!-- restore when the file exists: ![Singular values of P − I vs time, α = 1, ε = 1e-3. Top: product ResNet; bottom: first-order control.](resnet_svals.png) -->
+![Singular values of P − I vs time, α = 1, ε = 1e-3. Top: product ResNet; bottom: first-order control.](resnet_svals.png)
 
 - **Log scaling.**
   - τ = s_k t_k grows like 0.46–0.51 · ln(1/ε) at every depth. The control gives 0.49–0.52, and the order-2 prediction is 0.5.
@@ -133,8 +133,3 @@ A linear student learns a rank-4 linear teacher with singular values $s = (4, 2,
 
 ![Loss vs rescaled time 2t/ln(1/ε), ε = 1e-3 … 1e-15; rows = random / symmetric teacher, columns = product L = 4, product L = 16, control L = 16.](rescaled_staircases.png)
 </details>
-
-<!--
-TODOs
-1. Code: where the code will live (repo/path) and the commit hash; the code was run from a scratch folder, not a git repo.
--->
