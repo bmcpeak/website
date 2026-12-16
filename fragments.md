@@ -18,6 +18,13 @@
   - tags line is optional; separate tags with commas.
 -->
 
+## 4
+date: 2026-12-15
+
+The Great Question of our time is this: can artificial intelligence end our civilization? This is broad and might mean many things, and it is among the broader set of questions concerning how much damage AI can do to our world, and how we might best prevent it.
+
+I’m very motivated to try to figure out how to get answers to that question. What sorts of experiments can we do to get evidence either way? What set of people should be talking? What disciplines are necessary? What intuition pumps serve us best? Much theorizing has been done but now we’re past what (to me) seemed purely hypothetical. It’s happening now. It started. We need to figure out how bad it’s going to get.
+
 ## 3
 date: 2026-12-04
 

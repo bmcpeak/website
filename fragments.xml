@@ -7,7 +7,15 @@
   <atom:link href="https://mcpeak.ai/fragments.xml" rel="self" type="application/rss+xml"/>
   <description>Short ideas on physics, ML, and alignment.</description>
   <language>en</language>
-  <lastBuildDate>Fri, 04 Dec 2026 12:00:00 +0000</lastBuildDate>
+  <lastBuildDate>Tue, 15 Dec 2026 12:00:00 +0000</lastBuildDate>
+  <item>
+    <title>#4: The Great Question of our time is this: can artificial intelligence en…</title>
+    <link>https://mcpeak.ai/fragments.html#f4</link>
+    <guid isPermaLink="true">https://mcpeak.ai/fragments.html#f4</guid>
+    <pubDate>Tue, 15 Dec 2026 12:00:00 +0000</pubDate>
+    <description>&lt;p&gt;The Great Question of our time is this: can artificial intelligence end our civilization? This is broad and might mean many things, and it is among the broader set of questions concerning how much damage AI can do to our world, and how we might best prevent it.&lt;/p&gt;
+&lt;p&gt;I’m very motivated to try to figure out how to get answers to that question. What sorts of experiments can we do to get evidence either way? What set of people should be talking? What disciplines are necessary? What intuition pumps serve us best? Much theorizing has been done but now we’re past what (to me) seemed purely hypothetical. It’s happening now. It started. We need to figure out how bad it’s going to get.&lt;/p&gt;</description>
+  </item>
   <item>
     <title>#3: You want your priorities to be stable but not too stable Too stable an…</title>
     <link>https://mcpeak.ai/fragments.html#f3</link>
