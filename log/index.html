@@ -86,7 +86,27 @@
 
 <h1>Research log</h1>
 <p class="intro">A running log of experiments from my Iliad fellowship on AI safety and alignment. Newest first; each entry has its own permanent link.</p>
-<div class="toc"><h2 id="thread-saddle-to-saddle">saddle-to-saddle</h2><ul><li><span class="n">#2</span><a href="#e2">Can task structure alone produce staged learning? Modular arithmetic beyond small init</a><span class="status s-promising">promising</span></li><li><span class="n">#1</span><a href="#e1">Saddle-to-saddle dynamics in deep linear MLPs vs linear ResNets</a><span class="status s-done">done</span></li></ul></div>
+<div class="toc"><h2 id="thread-grokking">grokking</h2><ul><li><span class="n">#3</span><a href="#e3">Does minibatch noise help grokking? Grokking time vs. batch size</a><span class="status s-done">done</span></li></ul><h2 id="thread-saddle-to-saddle">saddle-to-saddle</h2><ul><li><span class="n">#2</span><a href="#e2">Can task structure alone produce staged learning? Modular arithmetic beyond small init</a><span class="status s-promising">promising</span></li><li><span class="n">#1</span><a href="#e1">Saddle-to-saddle dynamics in deep linear MLPs vs linear ResNets</a><span class="status s-done">done</span></li></ul></div>
+<article class="entry" id="e3">
+<div class="meta"><span class="num">#3</span> <span>Dec 17, 2026</span> <span class="status s-done">done</span> <span class="ai" title="Most of the text of this entry was written by AI (Claude).">mostly AI-written</span> <span class="thread">thread: <a href="#thread-grokking">grokking</a></span></div>
+<h2 class="title"><a href="3/">Does minibatch noise help grokking? Grokking time vs. batch size</a></h2>
+
+<h3>The question</h3>
+<p>One hypothesis: minibatch noise acts like diffusion, letting the model random-walk along iso-loss directions in weight space, and this might help it find the generalizing solution in grokking. If so, grokking should depend on batch size, and the delay between memorizing and generalizing should shrink as the noise grows.</p>
+<h3>What we did</h3>
+<p>Multiplication mod 113 (inputs 1–112), 40% of pairs for training, a one-layer transformer (d_model 128, 4 heads, MLP width 512, no LayerNorm), AdamW (lr 1e-3, weight decay 1). The learning rate is fixed across batch sizes, so batch size changes only the variance of the gradient noise, and time is counted in optimizer steps. We ran 10 batch sizes from 8 to full batch (5,017) over 18 seeds. Within a seed, every batch size shares the same split and initialization. Memorization is train accuracy ≥ 99%, grokking is validation accuracy ≥ 99%, and runs are capped at 30k steps.</p>
+<h3>What we saw</h3>
+<figure><a href="3/grok-vs-batch-size.png"><img src="3/grok-vs-batch-size.png" alt="Steps to memorize and to grok vs. batch size, 18 seeds" loading="lazy"></a><figcaption>Steps to memorize and to grok vs. batch size, 18 seeds</figcaption></figure>
+<p>There are three regimes:</p>
+<ul><li><strong>Batch ≤ 32:</strong> no seed fits the training set within 30k steps. At 64, half the seeds don&#x27;t.</li><li><strong>128–512:</strong> train and validation accuracy cross 99% almost together (median gap 150–250 steps). Time to generalize is shortest here: a median of 1,600 steps at 512.</li><li><strong>≥ 1024:</strong> classic grokking. At full batch the model memorizes in about 250 steps and generalizes at a median of 2,825, with a large spread across seeds (interquartile range 1,400–3,900).</li></ul>
+<figure><a href="3/grokking-delay-vs-batch-size.png"><img src="3/grokking-delay-vs-batch-size.png" alt="Share of the time to generalize spent already memorized, by batch size" loading="lazy"></a><figcaption>Share of the time to generalize spent already memorized, by batch size</figcaption></figure>
+<h3>What we learned</h3>
+<p>Noise isn&#x27;t needed for grokking, since it happens at full batch. The data also doesn&#x27;t look like noise helping the model escape a memorized solution. At medium batch sizes, noise prevents memorization, so there&#x27;s no memorized phase to diffuse out of. At 1024 the delay is shorter than at full batch, but mostly because memorization slows down (1,200 vs. 250 steps), not because generalization speeds up (2,175 vs. 2,825).</p>
+<p>One caveat: under Adam, noise inflates the second-moment estimate and shrinks the effective step, so &quot;more noise&quot; and &quot;smaller steps&quot; are confounded here.</p>
+<h3>Open threads</h3>
+<ul><li>If the dip is set by a noise temperature, the best batch size should move with the learning rate, roughly as lr² under Adam&#x27;s square-root scaling rule. Rerun at lr 5e-4 and 2e-3.</li><li>Remove the Adam confound: full batch with injected Gaussian noise of matched size.</li><li>Compare weight-decay sensitivity at batch 256 and at full batch.</li><li>In the 128–512 runs, do train and validation accuracy rise together, or is this compressed grokking? The saved training curves haven&#x27;t been checked.</li><li>Is the full-batch spread purely split and initialization, or is it partly floating-point nondeterminism amplified by loss spikes? Same-seed reruns haven&#x27;t been done.</li></ul>
+<a class="permalink" href="3/">Permanent link to #3</a>
+</article>
 <article class="entry" id="e2">
 <div class="meta"><span class="num">#2</span> <span>Dec 16, 2026</span> <span class="status s-promising">promising</span> <span class="ai" title="Most of the text of this entry was written by AI (Claude).">mostly AI-written</span> <span class="thread">thread: <a href="#thread-saddle-to-saddle">saddle-to-saddle</a></span></div>
 <h2 class="title"><a href="2/">Can task structure alone produce staged learning? Modular arithmetic beyond small init</a></h2>
