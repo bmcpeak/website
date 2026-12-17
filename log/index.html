@@ -86,7 +86,27 @@
 
 <h1>Research log</h1>
 <p class="intro">A running log of experiments from my Iliad fellowship on AI safety and alignment. Newest first; each entry has its own permanent link.</p>
-<div class="toc"><h2 id="thread-saddle-to-saddle">saddle-to-saddle</h2><ul><li><span class="n">#1</span><a href="#e1">Saddle-to-saddle dynamics in deep linear MLPs vs linear ResNets</a><span class="status s-done">done</span></li></ul></div>
+<div class="toc"><h2 id="thread-saddle-to-saddle">saddle-to-saddle</h2><ul><li><span class="n">#2</span><a href="#e2">Can task structure alone produce staged learning? Modular arithmetic beyond small init</a><span class="status s-promising">promising</span></li><li><span class="n">#1</span><a href="#e1">Saddle-to-saddle dynamics in deep linear MLPs vs linear ResNets</a><span class="status s-done">done</span></li></ul></div>
+<article class="entry" id="e2">
+<div class="meta"><span class="num">#2</span> <span>Dec 16, 2026</span> <span class="status s-promising">promising</span> <span class="ai" title="Most of the text of this entry was written by AI (Claude).">mostly AI-written</span> <span class="thread">thread: <a href="#thread-saddle-to-saddle">saddle-to-saddle</a></span></div>
+<h2 class="title"><a href="2/">Can task structure alone produce staged learning? Modular arithmetic beyond small init</a></h2>
+
+<h3>The question</h3>
+<p>At small init, networks often learn in stages: plateaus near saddles, each ended by a sharp drop as a new feature is learned. That timescale separation comes from expanding around a tiny init. We wanted a task where it comes from the task itself, so staging would survive at ordinary or large init.</p>
+<h3>What we did</h3>
+<ul><li><strong>First idea:</strong> mix a+b mod p and a·b mod p in one training set (an op token picks which), hoping addition is learned first.</li><li><strong>Second idea:</strong> mix sums of different length mod 23, (a+b) vs (c+d+e); unused input slots get random numbers. Fresh samples every step, so nothing can be memorized.</li><li><strong>Model:</strong> one-hidden-layer ReLU MLP on learned embeddings, no biases, plain SGD, no weight decay. The knob is a multiplier on every initial weight.</li></ul>
+<p>Code and raw run data: <a href="2/modarith_code.zip">download (zip)</a>. It includes the training script, the figure script, and the JSON logs for every run shown here.</p>
+<h3>What we saw</h3>
+<p>+ vs × gives no staging. With one prime, both are learned in lockstep. With many primes, a+b pulls ahead, but a·b tracks a random lookup table almost exactly: it&#x27;s memorized, not learned as an algorithm.</p>
+<figure><a href="2/modarith-plus-vs-times.png"><img src="2/modarith-plus-vs-times.png" alt="+ vs ×: lockstep with one prime, and a·b indistinguishable from a random table across 14 primes" loading="lazy"></a><figcaption>+ vs ×: lockstep with one prime, and a·b indistinguishable from a random table across 14 primes</figcaption></figure>
+<p>The arity task stages cleanly. At init ×1, a+b leaves chance around step 200; c+d+e sits at chance until about step 1,500, then drops sharply. ×0.3 looks the same, shifted later. At ×2, a+b still comes first, but c+d+e hovers just above chance rather than on a flat plateau.</p>
+<figure><a href="2/modarith-arity-plateaus.png"><img src="2/modarith-arity-plateaus.png" alt="(a+b) vs (c+d+e) mod 23 at three init scales: two plateaus at ×0.3 and ×1, less clean at ×2" loading="lazy"></a><figcaption>(a+b) vs (c+d+e) mod 23 at three init scales: two plateaus at ×0.3 and ×1, less clean at ×2</figcaption></figure>
+<h3>What we learned</h3>
+<ul><li>With learned embeddings and one prime, × is just + relabeled (via the discrete log), so nothing favors learning either first. Random p breaks the symmetry the wrong way: × shares no structure across primes, so it&#x27;s memorized. + vs × is out.</li><li>The number of inputs that must be combined is a difficulty no relabeling removes: any two of c, d, e say nothing about c+d+e. This is the modular analogue of a higher leap / information exponent, and it stages at standard init.</li><li>Whether plateaus stay saddles at large init is open. In a related run, (a+b) vs (a+b+c), the Hessian had a negative eigenvalue on the plateau. But the fully lazy limit has no saddles at all, and ×2 may be heading there. All runs are single-seed; the ×2 learning rate wasn&#x27;t tuned.</li></ul>
+<h3>Open threads</h3>
+<ul><li>Init sweep from 0.1 to 3 over several seeds, with Hessian checks: does plateau length stop depending on init while the plateau stays a saddle?</li><li>Arity 4 and 5: how plateau length scales with arity and p.</li></ul>
+<a class="permalink" href="2/">Permanent link to #2</a>
+</article>
 <article class="entry" id="e1">
 <div class="meta"><span class="num">#1</span> <span>Dec 16, 2026</span> <span class="status s-done">done</span> <span class="ai" title="Most of the text of this entry was written by AI (Claude).">mostly AI-written</span> <span class="thread">thread: <a href="#thread-saddle-to-saddle">saddle-to-saddle</a></span></div>
 <h2 class="title"><a href="1/">Saddle-to-saddle dynamics in deep linear MLPs vs linear ResNets</a></h2>
