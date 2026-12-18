@@ -1,5 +1,5 @@
 ---
-title: Saddle-to-saddle dynamics in deep linear MLPs vs linear ResNets
+title: Saddle-to-saddle dynamics in ResNets
 date: 2026-12-16
 status: done   # dead end / promising / confusing / done
 thread: saddle-to-saddle
