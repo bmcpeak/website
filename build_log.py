@@ -519,7 +519,7 @@ def index_page(entries, by_n):
                         f'<p class="entry-foot"><a class="permalink" href="{e["n"]}/">Permanent link to #{e["n"]}</a></p>\n</article>')
         body = toc + '\n<div class="entries">\n' + "\n".join(arts) + "\n</div>\n" + CLAMP_JS
     content = ('<h1>Research log</h1>\n<p class="intro">A running log of experiments from my Iliad fellowship '
-               'on AI safety and alignment. Newest first; each entry has its own permanent link.</p>\n' + body)
+               'on AI safety and alignment.</p>\n' + body)
     return PAGE.format(title="Research log — Brian McPeak", desc="A running log of experiments on AI safety and alignment.",
                        url=f"{SITE}/log/", up="../", katex=KATEX, style=STYLE, content=content, og_image="")
 
