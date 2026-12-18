@@ -10,6 +10,8 @@ ai: none
 
 In certain regimes, networks learn by what is called *saddle-to-saddle* dynamics. In this scenario, training proceeds by long plateaus near a critical point of the loss, punctuated by relatively rapid transitions to a new saddle and a corresponding sharp loss drop. This is reminiscent of instantons in quantum mechanics, which are classical solutions of the Euclidean action connecting distinct vacua. It turns out this can be made precise, as we shall discuss below.
 
+![A gradient-flow trajectory from one saddle of the loss to another.](trajectory.jpg)
+
 The idea is the following: we consider a classical theory with action
 
 $$
@@ -124,6 +126,8 @@ $$
 \psi_i \psi_j = \alpha \beta (u_i v_j - u_j v_i) = \alpha \beta A_{ij} \, .
 $$
 
+![Two small perturbations $u$ and $v$, and the area they span, carried along the trajectory.](tangent-vectors.jpg)
+
 ### What happens near a saddle?
 
 Consider what happens near a *non-degenerate* critical point. Choose coordinates where
@@ -169,5 +173,7 @@ An example of a zero mode which is universal is time translation. If we start wi
 $$
 \delta \theta \propto \dot \theta \, .
 $$
+
+![Shifting training by $\delta t$: the loss curves $L(t)$ and $L(t - \delta t)$, and their difference.](time-shift.jpg)
 
 The interpretation, in terms of training dynamics, is that if we perturb the network a bit *in the direction of the gradient* then it won't change anything about what it learns: it will just learn everything with a slight time shift.

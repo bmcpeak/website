@@ -107,6 +107,7 @@
 <div class="clip">
 <h3>Idea</h3>
 <p>In certain regimes, networks learn by what is called <em>saddle-to-saddle</em> dynamics. In this scenario, training proceeds by long plateaus near a critical point of the loss, punctuated by relatively rapid transitions to a new saddle and a corresponding sharp loss drop. This is reminiscent of instantons in quantum mechanics, which are classical solutions of the Euclidean action connecting distinct vacua. It turns out this can be made precise, as we shall discuss below.</p>
+<figure><a href="4/trajectory.jpg"><img src="4/trajectory.jpg" alt="A gradient-flow trajectory from one saddle of the loss to another." loading="lazy"></a><figcaption>A gradient-flow trajectory from one saddle of the loss to another.</figcaption></figure>
 <p>The idea is the following: we consider a classical theory with action</p>
 <div class="math">$$
 S = \int dt \left[\frac{1}{2} \dot \theta^2 + \frac{1}{2} | \nabla L |^2 \right] \, ,
@@ -183,6 +184,7 @@ $$</div>
 <div class="math">$$
 \psi_i \psi_j = \alpha \beta (u_i v_j - u_j v_i) = \alpha \beta A_{ij} \, .
 $$</div>
+<figure><a href="4/tangent-vectors.jpg"><img src="4/tangent-vectors.jpg" alt="Two small perturbations $u$ and $v$, and the area they span, carried along the trajectory." loading="lazy"></a><figcaption>Two small perturbations $u$ and $v$, and the area they span, carried along the trajectory.</figcaption></figure>
 <h4>What happens near a saddle?</h4>
 <p>Consider what happens near a <em>non-degenerate</em> critical point. Choose coordinates where</p>
 <div class="math">$$
@@ -212,6 +214,7 @@ $$</div>
 <div class="math">$$
 \delta \theta \propto \dot \theta \, .
 $$</div>
+<figure><a href="4/time-shift.jpg"><img src="4/time-shift.jpg" alt="Shifting training by $\delta t$: the loss curves $L(t)$ and $L(t - \delta t)$, and their difference." loading="lazy"></a><figcaption>Shifting training by $\delta t$: the loss curves $L(t)$ and $L(t - \delta t)$, and their difference.</figcaption></figure>
 <p>The interpretation, in terms of training dynamics, is that if we perturb the network a bit <em>in the direction of the gradient</em> then it won&#x27;t change anything about what it learns: it will just learn everything with a slight time shift.</p>
 </div>
 <button class="more" type="button" aria-expanded="false">Show more</button>
