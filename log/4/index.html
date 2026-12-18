@@ -5,9 +5,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex">
-  <title>#4: Instantons and saddle-to-saddle dynamics — Research log</title>
+  <title>#4: BPS instantons and saddle-to-saddle dynamics — Research log</title>
   <meta name="description" content="In certain regimes, networks learn by what is called saddle-to-saddle dynamics. In this scenario, training proceeds by long plateaus near a critical point of the loss, punctuated by relatively rapid transitions to a new saddle and a corresponding sharp loss drop. This is reminisc">
-  <meta property="og:title" content="#4: Instantons and saddle-to-saddle dynamics — Research log">
+  <meta property="og:title" content="#4: BPS instantons and saddle-to-saddle dynamics — Research log">
   <meta property="og:description" content="In certain regimes, networks learn by what is called saddle-to-saddle dynamics. In this scenario, training proceeds by long plateaus near a critical point of the loss, punctuated by relatively rapid transitions to a new saddle and a corresponding sharp loss drop. This is reminisc">
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://mcpeak.ai/log/4/">
@@ -63,9 +63,21 @@
     .entry li > ul, .entry li > ol { margin: 2px 0 4px; }
     .entry li > p, .entry li > figure, .entry li > .table { margin-top: 6px; }
     .permalink { font-size: 14px; color: #6b7b6c; }
-    .entry { padding: 28px 0; border-bottom: 1px solid #c8ddc9; scroll-margin-top: 16px; }
-    .entry:last-of-type { border-bottom: none; }
-    .toc { background: #fff; border: 1px solid #c8ddc9; border-radius: 8px; padding: 14px 18px; margin: 0 0 10px; font-size: 16px; }
+    .entry { scroll-margin-top: 16px; }
+    .entries .entry { background: #fff; border: 1px solid #c8ddc9; border-radius: 10px; padding: 22px 26px 18px;
+                      margin: 0 0 40px; box-shadow: 0 1px 3px rgba(46, 92, 49, 0.06); }
+    .entries .entry figure img, .entries .entry pre, .entries .entry details { border-color: #dde9dd; }
+    .entries .entry code { background: #f1f6f1; }
+    .clip { position: relative; }
+    .clip.clamped { max-height: 340px; overflow: hidden; }
+    .clip.clamped::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 90px;
+                           background: linear-gradient(rgba(255, 255, 255, 0), #fff); pointer-events: none; }
+    .more { display: none; font: inherit; font-size: 15px; font-weight: 600; color: #2e5c31; background: #f4faf4;
+            border: 1px solid #c8ddc9; border-radius: 999px; padding: 4px 16px; cursor: pointer; margin: 6px 0 12px; }
+    .more:hover { background: #e8f5e9; }
+    .clip.long + .more { display: inline-block; }
+    .entry-foot { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
+    .toc { background: #fff; border: 1px solid #c8ddc9; border-radius: 8px; padding: 14px 18px; margin: 0 0 36px; font-size: 16px; }
     .toc h2 { font-size: 13px; text-transform: uppercase; letter-spacing: 0.06em; color: #6b7b6c; margin: 10px 0 4px; }
     .toc h2:first-child { margin-top: 0; }
     .toc ul { list-style: none; padding: 0; margin: 0; }
@@ -86,8 +98,8 @@
 
 <p class="back"><a href="../">&larr; Research log (all entries)</a></p>
 <article class="entry" style="border:none;padding-top:0">
-<div class="meta"><span class="num">#4</span> <span>Dec 18, 2026</span> <span class="status s-done">done</span> <span class="thread">thread: <a href="../#thread-saddle-to-saddle">saddle-to-saddle</a></span></div>
-<h1>Instantons and saddle-to-saddle dynamics</h1>
+<div class="meta"><span class="num">#4</span> <span>Dec 18, 2026</span> <span class="status s-done">done</span> <span class="ai" title="The text of this entry was written by me, without AI.">human-written</span> <span class="thread">thread: <a href="../#thread-saddle-to-saddle">saddle-to-saddle</a></span></div>
+<h1>BPS instantons and saddle-to-saddle dynamics</h1>
 
 <h3>Idea</h3>
 <p>In certain regimes, networks learn by what is called <em>saddle-to-saddle</em> dynamics. In this scenario, training proceeds by long plateaus near a critical point of the loss, punctuated by relatively rapid transitions to a new saddle and a corresponding sharp loss drop. This is reminiscent of instantons in quantum mechanics, which are classical solutions of the Euclidean action connecting distinct vacua. It turns out this can be made precise, as we shall discuss below.</p>
@@ -198,7 +210,7 @@ $$</div>
 $$</div>
 <p>The interpretation, in terms of training dynamics, is that if we perturb the network a bit <em>in the direction of the gradient</em> then it won&#x27;t change anything about what it learns: it will just learn everything with a slight time shift.</p>
 </article>
-<div class="pager"><span><a href="../3/">&larr; #3 Does minibatch noise help grokking? Grokking time vs. batch size</a></span><span></span></div>
+<div class="pager"><span><a href="../3/">&larr; #3 Grokking and minibatch noise</a></span><span></span></div>
 
 </body>
 </html>

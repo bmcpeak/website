@@ -72,8 +72,9 @@ When Brian describes an experiment (often with plots) and wants it logged:
    status: <in progress | promising | confusing | dead end | done>
    thread: <line of investigation, reuse an existing one when it fits>
    follows: <entry numbers this builds on, optional>
-   ai: <mostly | partly | omit>   (who wrote the words: mostly = I drafted most of the text;
-                                   partly = Brian wrote it and I edited; omit when Brian wrote it)
+   ai: <mostly | partly | none | omit>   (who wrote the words: mostly = I drafted most of the text;
+                                   partly = Brian wrote it and I edited; none = Brian wrote it,
+                                   shown as a "human-written" tag; use none for Brian's own write-ups)
    ---
 
    ## Question

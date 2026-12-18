@@ -5,9 +5,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex">
-  <title>#3: Does minibatch noise help grokking? Grokking time vs. batch size — Research log</title>
+  <title>#3: Grokking and minibatch noise — Research log</title>
   <meta name="description" content="One hypothesis: minibatch noise acts like diffusion, letting the model random-walk along iso-loss directions in weight space, and this might help it find the generalizing solution in grokking. If so, grokking should depend on batch size, and the delay between memorizing and gener">
-  <meta property="og:title" content="#3: Does minibatch noise help grokking? Grokking time vs. batch size — Research log">
+  <meta property="og:title" content="#3: Grokking and minibatch noise — Research log">
   <meta property="og:description" content="One hypothesis: minibatch noise acts like diffusion, letting the model random-walk along iso-loss directions in weight space, and this might help it find the generalizing solution in grokking. If so, grokking should depend on batch size, and the delay between memorizing and gener">
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://mcpeak.ai/log/3/">
@@ -64,9 +64,21 @@
     .entry li > ul, .entry li > ol { margin: 2px 0 4px; }
     .entry li > p, .entry li > figure, .entry li > .table { margin-top: 6px; }
     .permalink { font-size: 14px; color: #6b7b6c; }
-    .entry { padding: 28px 0; border-bottom: 1px solid #c8ddc9; scroll-margin-top: 16px; }
-    .entry:last-of-type { border-bottom: none; }
-    .toc { background: #fff; border: 1px solid #c8ddc9; border-radius: 8px; padding: 14px 18px; margin: 0 0 10px; font-size: 16px; }
+    .entry { scroll-margin-top: 16px; }
+    .entries .entry { background: #fff; border: 1px solid #c8ddc9; border-radius: 10px; padding: 22px 26px 18px;
+                      margin: 0 0 40px; box-shadow: 0 1px 3px rgba(46, 92, 49, 0.06); }
+    .entries .entry figure img, .entries .entry pre, .entries .entry details { border-color: #dde9dd; }
+    .entries .entry code { background: #f1f6f1; }
+    .clip { position: relative; }
+    .clip.clamped { max-height: 340px; overflow: hidden; }
+    .clip.clamped::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 90px;
+                           background: linear-gradient(rgba(255, 255, 255, 0), #fff); pointer-events: none; }
+    .more { display: none; font: inherit; font-size: 15px; font-weight: 600; color: #2e5c31; background: #f4faf4;
+            border: 1px solid #c8ddc9; border-radius: 999px; padding: 4px 16px; cursor: pointer; margin: 6px 0 12px; }
+    .more:hover { background: #e8f5e9; }
+    .clip.long + .more { display: inline-block; }
+    .entry-foot { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
+    .toc { background: #fff; border: 1px solid #c8ddc9; border-radius: 8px; padding: 14px 18px; margin: 0 0 36px; font-size: 16px; }
     .toc h2 { font-size: 13px; text-transform: uppercase; letter-spacing: 0.06em; color: #6b7b6c; margin: 10px 0 4px; }
     .toc h2:first-child { margin-top: 0; }
     .toc ul { list-style: none; padding: 0; margin: 0; }
@@ -88,7 +100,7 @@
 <p class="back"><a href="../">&larr; Research log (all entries)</a></p>
 <article class="entry" style="border:none;padding-top:0">
 <div class="meta"><span class="num">#3</span> <span>Dec 17, 2026</span> <span class="status s-done">done</span> <span class="ai" title="Most of the text of this entry was written by AI (Claude).">mostly AI-written</span> <span class="thread">thread: <a href="../#thread-grokking">grokking</a></span></div>
-<h1>Does minibatch noise help grokking? Grokking time vs. batch size</h1>
+<h1>Grokking and minibatch noise</h1>
 
 <h3>The question</h3>
 <p>One hypothesis: minibatch noise acts like diffusion, letting the model random-walk along iso-loss directions in weight space, and this might help it find the generalizing solution in grokking. If so, grokking should depend on batch size, and the delay between memorizing and generalizing should shrink as the noise grows.</p>
@@ -105,7 +117,7 @@
 <h3>Open threads</h3>
 <ul><li>If the dip is set by a noise temperature, the best batch size should move with the learning rate, roughly as lr² under Adam&#x27;s square-root scaling rule. Rerun at lr 5e-4 and 2e-3.</li><li>Remove the Adam confound: full batch with injected Gaussian noise of matched size.</li><li>Compare weight-decay sensitivity at batch 256 and at full batch.</li><li>In the 128–512 runs, do train and validation accuracy rise together, or is this compressed grokking? The saved training curves haven&#x27;t been checked.</li><li>Is the full-batch spread purely split and initialization, or is it partly floating-point nondeterminism amplified by loss spikes? Same-seed reruns haven&#x27;t been done.</li></ul>
 </article>
-<div class="pager"><span><a href="../2/">&larr; #2 Can task structure alone produce staged learning? Modular arithmetic beyond small init</a></span><span><a href="../4/">#4 Instantons and saddle-to-saddle dynamics &rarr;</a></span></div>
+<div class="pager"><span><a href="../2/">&larr; #2 Attempt to get saddle-to-saddle from modular arithmetic</a></span><span><a href="../4/">#4 BPS instantons and saddle-to-saddle dynamics &rarr;</a></span></div>
 
 </body>
 </html>

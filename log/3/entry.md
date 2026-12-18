@@ -1,5 +1,5 @@
 ---
-title: Does minibatch noise help grokking? Grokking time vs. batch size
+title: Grokking and minibatch noise
 date: 2026-12-17
 status: done
 thread: grokking

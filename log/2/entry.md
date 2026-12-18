@@ -1,5 +1,5 @@
 ---
-title: Can task structure alone produce staged learning? Modular arithmetic beyond small init
+title: Attempt to get saddle-to-saddle from modular arithmetic
 date: 2026-12-16
 status: promising
 thread: saddle-to-saddle

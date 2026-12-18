@@ -42,7 +42,7 @@ SITE = "https://mcpeak.ai"
 ROOT = Path(__file__).resolve().parent
 LOG = ROOT / "log"
 STATUSES = ["in progress", "promising", "confusing", "dead end", "done"]
-AI_LABELS = {"mostly": "mostly AI-written", "partly": "AI-assisted"}   # the optional "ai:" line
+AI_LABELS = {"mostly": "mostly AI-written", "partly": "AI-assisted", "none": "human-written"}   # the optional "ai:" line
 BIG_FILE = 1_500_000          # warn about plots bigger than this (bytes): they slow the page down
 KATEX = "https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9"
 
@@ -346,9 +346,21 @@ STYLE = """
     .entry li > ul, .entry li > ol { margin: 2px 0 4px; }
     .entry li > p, .entry li > figure, .entry li > .table { margin-top: 6px; }
     .permalink { font-size: 14px; color: #6b7b6c; }
-    .entry { padding: 28px 0; border-bottom: 1px solid #c8ddc9; scroll-margin-top: 16px; }
-    .entry:last-of-type { border-bottom: none; }
-    .toc { background: #fff; border: 1px solid #c8ddc9; border-radius: 8px; padding: 14px 18px; margin: 0 0 10px; font-size: 16px; }
+    .entry { scroll-margin-top: 16px; }
+    .entries .entry { background: #fff; border: 1px solid #c8ddc9; border-radius: 10px; padding: 22px 26px 18px;
+                      margin: 0 0 40px; box-shadow: 0 1px 3px rgba(46, 92, 49, 0.06); }
+    .entries .entry figure img, .entries .entry pre, .entries .entry details { border-color: #dde9dd; }
+    .entries .entry code { background: #f1f6f1; }
+    .clip { position: relative; }
+    .clip.clamped { max-height: 340px; overflow: hidden; }
+    .clip.clamped::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 90px;
+                           background: linear-gradient(rgba(255, 255, 255, 0), #fff); pointer-events: none; }
+    .more { display: none; font: inherit; font-size: 15px; font-weight: 600; color: #2e5c31; background: #f4faf4;
+            border: 1px solid #c8ddc9; border-radius: 999px; padding: 4px 16px; cursor: pointer; margin: 6px 0 12px; }
+    .more:hover { background: #e8f5e9; }
+    .clip.long + .more { display: inline-block; }
+    .entry-foot { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
+    .toc { background: #fff; border: 1px solid #c8ddc9; border-radius: 8px; padding: 14px 18px; margin: 0 0 36px; font-size: 16px; }
     .toc h2 { font-size: 13px; text-transform: uppercase; letter-spacing: 0.06em; color: #6b7b6c; margin: 10px 0 4px; }
     .toc h2:first-child { margin-top: 0; }
     .toc ul { list-style: none; padding: 0; margin: 0; }
@@ -407,7 +419,8 @@ def meta_line(e, thread_href):
              f'<span class="status s-{slug(e["status"])}">{html.escape(e["status"])}</span>']
     if e["ai"]:
         tip = {"mostly": "Most of the text of this entry was written by AI (Claude).",
-               "partly": "The text of this entry was written with help from AI (Claude)."}[e["ai"]]
+               "partly": "The text of this entry was written with help from AI (Claude).",
+               "none": "The text of this entry was written by me, without AI."}[e["ai"]]
         parts.append(f'<span class="ai" title="{tip}">{AI_LABELS[e["ai"]]}</span>')
     if e["thread"]:
         parts.append(f'<span class="thread">thread: <a href="{thread_href}">{html.escape(e["thread"])}</a></span>')
@@ -441,6 +454,45 @@ def entry_page(e, entries, by_n):
                        og_image=f'\n  <meta property="og:image" content="{img}">' if img else "")
 
 
+# "Show more" on the log index: each entry is cut to ~340px with a fade until clicked.
+# Without JavaScript nothing is clamped, so every entry is shown in full.
+CLAMP_JS = """<script>
+(function () {
+  var LIMIT = 340, clips = document.querySelectorAll(".entries .clip");
+  function measure() {
+    clips.forEach(function (c) {
+      if (c.dataset.open) return;
+      c.classList.remove("clamped");
+      var long = c.scrollHeight > LIMIT + 120;   // don't clamp an entry that's only a little over
+      c.classList.toggle("long", long);
+      c.classList.toggle("clamped", long);
+    });
+  }
+  clips.forEach(function (c) {
+    var btn = c.nextElementSibling;
+    btn.addEventListener("click", function () {
+      var open = !c.dataset.open;
+      if (open) c.dataset.open = "1"; else delete c.dataset.open;
+      c.classList.toggle("clamped", !open);
+      btn.textContent = open ? "Show less" : "Show more";
+      btn.setAttribute("aria-expanded", open);
+      if (!open) c.closest(".entry").scrollIntoView({block: "start"});
+    });
+  });
+  measure();
+  window.addEventListener("load", measure);   // again once images and math have rendered
+  setTimeout(measure, 1500);
+  // Following a link to #eN opens that entry in full.
+  function openHash() {
+    var t = location.hash && document.querySelector(location.hash + " .clip");
+    if (t && !t.dataset.open && t.classList.contains("long")) t.nextElementSibling.click();
+  }
+  window.addEventListener("hashchange", openHash);
+  window.addEventListener("load", openHash);
+})();
+</script>"""
+
+
 def index_page(entries, by_n):
     ref = lambda k: f"#e{k}"
     if not entries:
@@ -462,9 +514,10 @@ def index_page(entries, by_n):
         for e in entries:
             arts.append(f'<article class="entry" id="e{e["n"]}">\n{meta_line(e, "#thread-" + slug(e["thread"]))}\n'
                         f'<h2 class="title"><a href="{e["n"]}/">{html.escape(e["title"])}</a></h2>\n'
-                        f'{follows_line(e, by_n, ref)}\n{body_html(e["body"], str(e["n"]) + "/", ref)}\n'
-                        f'<a class="permalink" href="{e["n"]}/">Permanent link to #{e["n"]}</a>\n</article>')
-        body = toc + "\n" + "\n".join(arts)
+                        f'{follows_line(e, by_n, ref)}\n<div class="clip">\n{body_html(e["body"], str(e["n"]) + "/", ref)}\n</div>\n'
+                        f'<button class="more" type="button" aria-expanded="false">Show more</button>\n'
+                        f'<p class="entry-foot"><a class="permalink" href="{e["n"]}/">Permanent link to #{e["n"]}</a></p>\n</article>')
+        body = toc + '\n<div class="entries">\n' + "\n".join(arts) + "\n</div>\n" + CLAMP_JS
     content = ('<h1>Research log</h1>\n<p class="intro">A running log of experiments from my Iliad fellowship '
                'on AI safety and alignment. Newest first; each entry has its own permanent link.</p>\n' + body)
     return PAGE.format(title="Research log — Brian McPeak", desc="A running log of experiments on AI safety and alignment.",

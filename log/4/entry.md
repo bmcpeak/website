@@ -1,8 +1,9 @@
 ---
-title: Instantons and saddle-to-saddle dynamics
+title: BPS instantons and saddle-to-saddle dynamics
 date: 2026-12-18
 status: done
 thread: saddle-to-saddle
+ai: none
 ---
 
 ## Idea

@@ -5,9 +5,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex">
-  <title>#2: Can task structure alone produce staged learning? Modular arithmetic beyond small init — Research log</title>
+  <title>#2: Attempt to get saddle-to-saddle from modular arithmetic — Research log</title>
   <meta name="description" content="Code and raw run data: download (zip). It includes the training script, the figure script, and the JSON logs for every run shown here.">
-  <meta property="og:title" content="#2: Can task structure alone produce staged learning? Modular arithmetic beyond small init — Research log">
+  <meta property="og:title" content="#2: Attempt to get saddle-to-saddle from modular arithmetic — Research log">
   <meta property="og:description" content="Code and raw run data: download (zip). It includes the training script, the figure script, and the JSON logs for every run shown here.">
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://mcpeak.ai/log/2/">
@@ -64,9 +64,21 @@
     .entry li > ul, .entry li > ol { margin: 2px 0 4px; }
     .entry li > p, .entry li > figure, .entry li > .table { margin-top: 6px; }
     .permalink { font-size: 14px; color: #6b7b6c; }
-    .entry { padding: 28px 0; border-bottom: 1px solid #c8ddc9; scroll-margin-top: 16px; }
-    .entry:last-of-type { border-bottom: none; }
-    .toc { background: #fff; border: 1px solid #c8ddc9; border-radius: 8px; padding: 14px 18px; margin: 0 0 10px; font-size: 16px; }
+    .entry { scroll-margin-top: 16px; }
+    .entries .entry { background: #fff; border: 1px solid #c8ddc9; border-radius: 10px; padding: 22px 26px 18px;
+                      margin: 0 0 40px; box-shadow: 0 1px 3px rgba(46, 92, 49, 0.06); }
+    .entries .entry figure img, .entries .entry pre, .entries .entry details { border-color: #dde9dd; }
+    .entries .entry code { background: #f1f6f1; }
+    .clip { position: relative; }
+    .clip.clamped { max-height: 340px; overflow: hidden; }
+    .clip.clamped::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 90px;
+                           background: linear-gradient(rgba(255, 255, 255, 0), #fff); pointer-events: none; }
+    .more { display: none; font: inherit; font-size: 15px; font-weight: 600; color: #2e5c31; background: #f4faf4;
+            border: 1px solid #c8ddc9; border-radius: 999px; padding: 4px 16px; cursor: pointer; margin: 6px 0 12px; }
+    .more:hover { background: #e8f5e9; }
+    .clip.long + .more { display: inline-block; }
+    .entry-foot { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
+    .toc { background: #fff; border: 1px solid #c8ddc9; border-radius: 8px; padding: 14px 18px; margin: 0 0 36px; font-size: 16px; }
     .toc h2 { font-size: 13px; text-transform: uppercase; letter-spacing: 0.06em; color: #6b7b6c; margin: 10px 0 4px; }
     .toc h2:first-child { margin-top: 0; }
     .toc ul { list-style: none; padding: 0; margin: 0; }
@@ -88,7 +100,7 @@
 <p class="back"><a href="../">&larr; Research log (all entries)</a></p>
 <article class="entry" style="border:none;padding-top:0">
 <div class="meta"><span class="num">#2</span> <span>Dec 16, 2026</span> <span class="status s-promising">promising</span> <span class="ai" title="Most of the text of this entry was written by AI (Claude).">mostly AI-written</span> <span class="thread">thread: <a href="../#thread-saddle-to-saddle">saddle-to-saddle</a></span></div>
-<h1>Can task structure alone produce staged learning? Modular arithmetic beyond small init</h1>
+<h1>Attempt to get saddle-to-saddle from modular arithmetic</h1>
 
 <h3>The question</h3>
 <p>At small init, networks often learn in stages: plateaus near saddles, each ended by a sharp drop as a new feature is learned. That timescale separation comes from expanding around a tiny init. We wanted a task where it comes from the task itself, so staging would survive at ordinary or large init.</p>
@@ -105,7 +117,7 @@
 <h3>Open threads</h3>
 <ul><li>Init sweep from 0.1 to 3 over several seeds, with Hessian checks: does plateau length stop depending on init while the plateau stays a saddle?</li><li>Arity 4 and 5: how plateau length scales with arity and p.</li></ul>
 </article>
-<div class="pager"><span><a href="../1/">&larr; #1 Saddle-to-saddle dynamics in deep linear MLPs vs linear ResNets</a></span><span><a href="../3/">#3 Does minibatch noise help grokking? Grokking time vs. batch size &rarr;</a></span></div>
+<div class="pager"><span><a href="../1/">&larr; #1 Saddle-to-saddle dynamics in deep linear MLPs vs linear ResNets</a></span><span><a href="../3/">#3 Grokking and minibatch noise &rarr;</a></span></div>
 
 </body>
 </html>
